@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Курси</h2>
+
+    {% if user.role == "admin" %}
+        <a href="/courses/create" class="btn btn-success">➕ Додати курс</a>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>{{ course.title }}</h5>
+                <p>{{ course.description }}</p>
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                {% if user.role == "admin" %}
+                    <a href="/courses/edit/{{ course.id }}" class="btn btn-primary btn-sm">✏️ Редагувати</a>
+                    <a href="/courses/delete/{{ course.id }}" 
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Видалити курс?')">
+                        ❌ Видалити
+                    </a>
+                {% else %}
+                    <a href="/courses/enroll/{{ course.id }}" class="btn btn-outline-success btn-sm">
+                        📌 Записатися
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
